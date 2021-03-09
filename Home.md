@@ -4,7 +4,7 @@
 
 <!-- TOC -->
 
-- [Preface前言](#introduction%E4%BB%8B%E7%BB%8D)
-- [1. Introduction](#what-is-an-algorithm%E4%BB%80%E4%B9%88%E6%98%AF%E7%AE%97%E6%B3%95)
+- [Preface前言](https://github.com/max-young/algorithm/wiki/Preface%E5%89%8D%E8%A8%80)
+  - [1. Introduction](https://github.com/max-young/algorithm/wiki/1.Introduction)
 
 <!-- /TOC -->
