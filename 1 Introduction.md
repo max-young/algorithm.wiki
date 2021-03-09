@@ -6,10 +6,10 @@
 
 学习算法的重要性: 不只是计算机科学的核心, 并且是一种思想, 和其他学科共同的思想, 解决问题的思想
 
-1.1 讲最大公约数的三种算法
-1.2 设计和分析算法的若干要点
-1.3 算法问题类型
-1.4 数据结构的介绍
+1.1 讲最大公约数的三种算法  
+1.2 设计和分析算法的若干要点  
+1.3 算法问题类型  
+1.4 数据结构的介绍  
 
 ## 1.1 What Is an Algorithm什么是算法
 
@@ -25,25 +25,26 @@
 4. 同一个问题可以存在多种算法
 5. 同一个问题的多种算法可以基于不同的思想、而且可能速度差别很大
 
-**greatest common divisor最大公约数**
-两个不都为0的正整数m, n, 他们的最大公约数表示为gcd(m, n), 
+**greatest common divisor最大公约数**  
+
+两个不都为0的正整数m, n, 他们的最大公约数表示为gcd(m, n)
 
 - Euclid欧几里得的算法
 
-  欧几里得的算法基于:
-  gcd(m, n) = gcd(n, m\ mod\ n)
-  循环执行, 直到m mod n = 0, 然后gcd(m, 0) = m, 例如:
-  gcd(60, 24) = gcd(24, 12) = gcd(12, 0) = 12
+  欧几里得的算法基于:  
+  gcd(m, n) = gcd(n, m\ mod\ n)  
+  循环执行, 直到m mod n = 0, 然后gcd(m, 0) = m, 例如:  
+  gcd(60, 24) = gcd(24, 12) = gcd(12, 0) = 12  
 
-  结构化的描述是:
-  第一步: 如果n = 0, 返回m; 如果不为0, 那么执行下一步
-  第二步: m除以n, 余数赋值给r
-  第三步: 将n赋值给m, r赋值给n, 执行第一步
+  结构化的描述是:  
+  第一步: 如果n = 0, 返回m; 如果不为0, 那么执行下一步  
+  第二步: m除以n, 余数赋值给r  
+  第三步: 将n赋值给m, r赋值给n, 执行第一步  
 
-  **算法 Euclid(m, n)**
-  // Computers gcd(m, n) by Euclid's algorithm
-  // Input: Two nonnegative, not-both-zero integers m and n
-  // Output: Greatest common divisor of m and n
+  算法 Euclid(m, n)  
+  // Computers gcd(m, n) by Euclid's algorithm  
+  // Input: Two nonnegative, not-both-zero integers m and n  
+  // Output: Greatest common divisor of m and n  
 
   <!-- $$
   \begin{aligned}
@@ -61,14 +62,25 @@
 
 - Consecutive integer checking algorithm连续整数检查算法
 
-  这个算法基于最大公约数的定义: 能被两个数整除的最大数
-  这个数最大值肯定是这两个数其中的较小的数, 那么我们从较小的数开始检查, 看是否能被两个数整除, 如果不是, 那么数字减1, 继续检查,
+  这个算法基于最大公约数的定义: 能被两个数整除的最大数  
+  这个数最大值肯定是这两个数其中的较小的数, 那么我们从较小的数开始检查, 看是否能被两个数整除, 如果不是, 那么数字减1, 继续检查
 
-  结构化的描述是:
-  第一步: 将min{m, n}赋值给t
-  第二步: m除以t, 如果余数是0, 执行第三步; 如果不是0, 执行第四步
-  第三步: n除以t, 如果余数是0, 返回t; 如果不是0, 执行第四步
-  第四步: t自减1, 执行第二步
+  结构化的描述是:  
+  第一步: 将min{m, n}赋值给t  
+  第二步: m除以t, 如果余数是0, 执行第三步; 如果不是0, 执行第四步  
+  第三步: n除以t, 如果余数是0, 返回t; 如果不是0, 执行第四步  
+  第四步: t自减1, 执行第二步  
+
+  算法 cic(m, n)
+  // 用consecutive integer check连续整数检察法来计算gcd(m, n)  
+  // Input: Two nonnegtive, not noth zero integers m, n  
+  // Output: Greatest common divisor of m and n  
+  t $\gets$ min(m, n)  
+  while true  
+      if m mod t == 0  
+          if n mod t == 0  
+              return t  
+    t -= 1  
 
 - Middle-school procedure中学算法
 
