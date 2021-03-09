@@ -45,17 +45,19 @@
   // Input: Two nonnegative, not-both-zero integers m and n
   // Output: Greatest common divisor of m and n
 
-<!-- $$
-\begin{aligned}
-&while\ n \neq 0\ do\\
-&\space \space \space \space r \gets m\ mod\ n\\
-&\space \space \space \space m \gets n\\
-&\space \space \space \space n \gets r\\
-&return\ m
-\end{aligned}
-$$ -->
+  <!-- $$
+  \begin{aligned}
+  &while\ n \neq 0\ do\\
+  &\space \space \space \space r \gets m\ mod\ n\\
+  &\space \space \space \space m \gets n\\
+  &\space \space \space \space n \gets r\\
+  &return\ m
+  \end{aligned}
+  $$ -->
 
-<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26while%5C%20n%20%5Cneq%200%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20r%20%5Cgets%20m%5C%20mod%5C%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20m%20%5Cgets%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20n%20%5Cgets%20r%5C%5C%0A%26return%5C%20m%0A%5Cend%7Baligned%7D"></div>
+  <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26while%5C%20n%20%5Cneq%200%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20r%20%5Cgets%20m%5C%20mod%5C%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20m%20%5Cgets%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20n%20%5Cgets%20r%5C%5C%0A%26return%5C%20m%0A%5Cend%7Baligned%7D"></div>
+
+  c++实现代码见: <https://github.com/max-young/algorithm/blob/master/1%20Introduction/gcd_Euclid.cpp>
 
 - Consecutive integer checking algorithm连续整数检查算法
 
