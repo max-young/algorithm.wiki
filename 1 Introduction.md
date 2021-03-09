@@ -75,7 +75,7 @@
   // 用consecutive integer check连续整数检察法来计算gcd(m, n)  
   // Input: Two nonnegtive, not noth zero integers m, n  
   // Output: Greatest common divisor of m and n  
-  t $\gets$ min(m, n)  
+  t <!-- $\gets$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cgets"> min(m, n)  
   while true  
       if m mod t == 0  
           if n mod t == 0  
