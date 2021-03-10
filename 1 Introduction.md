@@ -32,7 +32,7 @@
 - Euclid欧几里得的算法
 
   欧几里得的算法基于:  
-  gcd(m, n) = gcd(n, m\ mod\ n)  
+  gcd(m, n) = gcd(n, m mod n)  
   循环执行, 直到m mod n = 0, 然后gcd(m, 0) = m, 例如:  
   gcd(60, 24) = gcd(24, 12) = gcd(12, 0) = 12  
 
