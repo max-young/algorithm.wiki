@@ -47,6 +47,7 @@
   // Output: Greatest common divisor of m and n  
 
   <!-- $$
+
   \begin{aligned}
   &while\ n \neq 0\ do\\
   &\space \space \space \space r \gets m\ mod\ n\\
@@ -114,6 +115,7 @@
   // Output: Array L of  all prime numbers less than or equal to n  
 
   <!-- $$
+
   \begin{aligned}
   &for\ p \gets 2\ to\ n\ do\ A[p] \gets p\\
   &for\ p \gets 2\ to \lfloor \sqrt{n} \rfloor\ do\\
@@ -129,7 +131,7 @@
   &\space \space \space \space \space \space \space \space i \gets i + 1\\
   &return\ L
   \end{aligned}
-  $$ --> 
+  $$ -->
 
   <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26for%5C%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%20A%5Bp%5D%20%5Cgets%20p%5C%5C%0A%26for%5C%20p%20%5Cgets%202%5C%20to%20%5Clfloor%20%5Csqrt%7Bn%7D%20%5Crfloor%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20p*p%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20while%5C%20j%20%5Cle%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20A%5Bj%5D%20%5Cgets%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20j%20%2B%20p%5C%5C%0A%26i%20%5Cgets%200%5C%5C%0A%26for%20p%20%5Cgets%202%20to%20n%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20L%5Bi%5D%20%5Cgets%20A%5Bp%5D%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20i%20%5Cgets%20i%20%2B%201%5C%5C%0A%26return%5C%20L%0A%5Cend%7Baligned%7D"></div>
 
