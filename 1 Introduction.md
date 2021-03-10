@@ -1,6 +1,6 @@
 <!-- TOC -->
 
-- [1.1 What Is an Algorithm什么是算法](#11-what-is-an-algorithm什么是算法)
+- [What Is an Algorithm什么是算法](#what-is-an-algorithm%E4%BB%80%E4%B9%88%E6%98%AF%E7%AE%97%E6%B3%95)
 
 <!-- /TOC -->
 
@@ -82,6 +82,8 @@
               return t  
     t -= 1  
 
+  c++实现代码见: <https://github.com/max-young/algorithm/blob/master/1%20Introduction/gcd_cic.cpp>
+
 - Middle-school procedure中学算法
 
   这个算法的命名是因为我们通常在中学里是这么学的
@@ -99,24 +101,36 @@
 
   要明确上面的步骤, 需要用到小于某个数的所有素数的算法: [sieve of Eratosthenes埃拉托斯特尼筛法](https://zh.wikipedia.org/wiki/%E5%9F%83%E6%8B%89%E6%89%98%E6%96%AF%E7%89%B9%E5%B0%BC%E7%AD%9B%E6%B3%95)
 
-  ALGORITHM Sieve(n)
-  // Implements the sieve of Erathosthenes
-  // Input: A positive integer n > 1
-  // Output: Array L of  all prime numbers less than or equal to n
-$$
-\begin{aligned}
-&for p \gets 2 to n do A[p] \gets p\\
-&\space \space \space \space for p \gets 2 to \lfloor \sqrt{n} \rfloor do\\
-&if A[p] \neq 0\\
-&j \gets p*p\\
-&while j \le n do\\
-&A[j] \gets 0\\
-&j \gets j + p\\
-&i \gets 0\\
-&for p \gets 2 to n do\\
-&if A[p] \neq 0\\
-&L[i] \gets A[p]\\
-&i \gets i + 1\\
-&return L
-\end{aligned}
-$$
+  结构化的描述是:  
+  给定一个大于等于2的整数n, 求小于等于n的所有素数  
+  第一步: 定义一个列表array, 元素是2到m  
+  第二步: 将p赋值2, 如果p\*p > m, 则返回array  
+  第三步: 从p\*p开始, 将t的倍数从array里删除(为什么从p\*p开始, 因为在之前的循环里, 2,...(p-1)p都已经执行过了, 仔细想想)  
+  第四步: t自增1, 执行第二步
+
+  ALGORITHM Sieve(n)  
+  // Implements the sieve of Erathosthenes  
+  // Input: A positive integer n > 1  
+  // Output: Array L of  all prime numbers less than or equal to n  
+
+  <!-- $$
+  \begin{aligned}
+  &for\ p \gets 2\ to\ n\ do\ A[p] \gets p\\
+  &for\ p \gets 2\ to \lfloor \sqrt{n} \rfloor\ do\\
+  &\space \space \space \space if\ A[p] \neq 0\\
+  &\space \space \space \space \space \space \space \space j \gets p*p\\
+  &\space \space \space \space \space \space \space \space while\ j \le n\ do\\
+  &\space \space \space \space \space \space \space \space \space \space \space \space A[j] \gets 0\\
+  &\space \space \space \space \space \space \space \space \space \space \space \space j \gets j + p\\
+  &i \gets 0\\
+  &for p \gets 2 to n do\\
+  &\space \space \space \space if\ A[p] \neq 0\\
+  &\space \space \space \space \space \space \space \space L[i] \gets A[p]\\
+  &\space \space \space \space \space \space \space \space i \gets i + 1\\
+  &return\ L
+  \end{aligned}
+  $$ --> 
+
+  <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26for%5C%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%20A%5Bp%5D%20%5Cgets%20p%5C%5C%0A%26for%5C%20p%20%5Cgets%202%5C%20to%20%5Clfloor%20%5Csqrt%7Bn%7D%20%5Crfloor%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20p*p%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20while%5C%20j%20%5Cle%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20A%5Bj%5D%20%5Cgets%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20j%20%2B%20p%5C%5C%0A%26i%20%5Cgets%200%5C%5C%0A%26for%20p%20%5Cgets%202%20to%20n%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20L%5Bi%5D%20%5Cgets%20A%5Bp%5D%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20i%20%5Cgets%20i%20%2B%201%5C%5C%0A%26return%5C%20L%0A%5Cend%7Baligned%7D"></div>
+
+  c++实现代码见: <https://github.com/max-young/algorithm/blob/master/1%20Introduction/sieve.cpp>
