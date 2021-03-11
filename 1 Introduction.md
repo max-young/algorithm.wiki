@@ -1,6 +1,8 @@
 <!-- TOC -->
 
 - [What Is an Algorithm什么是算法](#what-is-an-algorithm%E4%BB%80%E4%B9%88%E6%98%AF%E7%AE%97%E6%B3%95)
+    - [greatest common divisor最大公约数](#greatest-common-divisor%E6%9C%80%E5%A4%A7%E5%85%AC%E7%BA%A6%E6%95%B0)
+    - [Excercises](#excercises)
 
 <!-- /TOC -->
 
@@ -25,7 +27,7 @@
 4. 同一个问题可以存在多种算法
 5. 同一个问题的多种算法可以基于不同的思想、而且可能速度差别很大
 
-**greatest common divisor最大公约数**  
+### greatest common divisor最大公约数
 
 两个不都为0的正整数m, n, 他们的最大公约数表示为gcd(m, n)
 
@@ -36,18 +38,18 @@
   循环执行, 直到m mod n = 0, 然后gcd(m, 0) = m, 例如:  
   gcd(60, 24) = gcd(24, 12) = gcd(12, 0) = 12  
 
-  结构化的描述是:  
+  对算法结构化的描述是:  
   第一步: 如果n = 0, 返回m; 如果不为0, 那么执行下一步  
   第二步: m除以n, 余数赋值给r  
   第三步: 将n赋值给m, r赋值给n, 执行第一步  
 
+  伪代码:
   算法 Euclid(m, n)  
   // Computers gcd(m, n) by Euclid's algorithm  
   // Input: Two nonnegative, not-both-zero integers m and n  
   // Output: Greatest common divisor of m and n  
 
   <!-- $$
-
   \begin{aligned}
   &while\ n \neq 0\ do\\
   &\space \space \space \space r \gets m\ mod\ n\\
@@ -58,8 +60,6 @@
   $$ -->
 
   <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26while%5C%20n%20%5Cneq%200%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20r%20%5Cgets%20m%5C%20mod%5C%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20m%20%5Cgets%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20n%20%5Cgets%20r%5C%5C%0A%26return%5C%20m%0A%5Cend%7Baligned%7D"></div>
-
-  c++实现代码见: <https://github.com/max-young/algorithm/blob/master/1%20Introduction/gcd_Euclid.cpp>
 
 - Consecutive integer checking algorithm连续整数检查算法
 
@@ -82,8 +82,6 @@
           if n mod t == 0  
               return t  
     t -= 1  
-
-  c++实现代码见: <https://github.com/max-young/algorithm/blob/master/1%20Introduction/gcd_cic.cpp>
 
 - Middle-school procedure中学算法
 
@@ -112,10 +110,9 @@
   ALGORITHM Sieve(n)  
   // Implements the sieve of Erathosthenes  
   // Input: A positive integer n > 1  
-  // Output: Array L of  all prime numbers less than or equal to n  
+  // Output: Array L of  all prime numbers less than or equal to n
 
   <!-- $$
-
   \begin{aligned}
   &for\ p \gets 2\ to\ n\ do\ A[p] \gets p\\
   &for\ p \gets 2\ to \lfloor \sqrt{n} \rfloor\ do\\
@@ -135,4 +132,45 @@
 
   <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26for%5C%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%20A%5Bp%5D%20%5Cgets%20p%5C%5C%0A%26for%5C%20p%20%5Cgets%202%5C%20to%20%5Clfloor%20%5Csqrt%7Bn%7D%20%5Crfloor%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20p*p%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20while%5C%20j%20%5Cle%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20A%5Bj%5D%20%5Cgets%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20j%20%2B%20p%5C%5C%0A%26i%20%5Cgets%200%5C%5C%0A%26for%20p%20%5Cgets%202%20to%20n%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20L%5Bi%5D%20%5Cgets%20A%5Bp%5D%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20i%20%5Cgets%20i%20%2B%201%5C%5C%0A%26return%5C%20L%0A%5Cend%7Baligned%7D"></div>
 
-  c++实现代码见: <https://github.com/max-young/algorithm/blob/master/1%20Introduction/sieve.cpp>
+通过对greatest common divisor的三种算法的学习, 我们可以把算法的设计归结为3个步骤:
+1. 算法的结构化描述
+2. 伪代码
+3. 代码实现
+
+### Excercises
+
+1. al-Khorezmi  
+  中译花拉子米, 波斯数学家, 活跃在大约公元前800年. 代数algebra一次来源于他的著作《代数学》, 而算法algorithm一词是花拉米子的拉丁译名.
+
+2. 算法可以申请专利吗?  
+  根据我国的情况, 算法属于治理活动, 不能申请专利, 但是有其他办法, 比如与硬件结合, 或者申请著作权
+
+3. 算法要求每一步都是明确无误的, 那么尝试按照此要求描述从家到学校(公司)的路线, 以及做一道菜 
+    - 从家到公司的路线
+      1. 沿SYB路往东走500m
+      2. 左转
+      3. 沿DWD路往北走4km
+    - 西红柿炒茄蛋的做法
+      1. 加生粉水、打散鸡蛋 
+      2. 炒鸡蛋30s
+      3. 盛出装盘
+      4. 炒西红柿1min
+      5. 将炒好的鸡蛋倒入锅中
+      6. 加盐, 炒30s
+      7. 加蒜末, 拌匀
+      8. 盛出装盘
+
+4. 设计一个算法, 求出一个正整数n的floor square root, 即<!-- $\lfloor \sqrt{n} \rfloor$ --> <img style="transform: translateY(0.1em); background: white;" src="https://render.githubusercontent.com/render/math?math=%5Clfloor%20%5Csqrt%7Bn%7D%20%5Crfloor">, 只能用基本的四种运算  
+    floor square root算法:  
+    第一步: 将1赋值给i  
+    第二步: 将i的平方大于n, 则返回i-1  
+    第二步: i自增1, 执行第二步  
+
+    伪代码是:  
+    ALGORITHM floor_square_root(n)  
+    // Input: a positive integer n  
+    // Output: a positive integer  
+    i = 1  
+    while i * i <= n  
+        i += 1  
+    return i - 1
