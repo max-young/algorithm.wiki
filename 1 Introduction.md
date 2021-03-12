@@ -1,10 +1,4 @@
-<!-- TOC -->
-
-- [What Is an Algorithm什么是算法](#what-is-an-algorithm%E4%BB%80%E4%B9%88%E6%98%AF%E7%AE%97%E6%B3%95)
-    - [greatest common divisor最大公约数](#greatest-common-divisor%E6%9C%80%E5%A4%A7%E5%85%AC%E7%BA%A6%E6%95%B0)
-    - [Excercises](#excercises)
-
-<!-- /TOC -->
+<!-- TOC -->autoauto- [1.1 What Is an Algorithm什么是算法](#11-what-is-an-algorithm什么是算法)auto    - [greatest common divisor最大公约数](#greatest-common-divisor最大公约数)auto    - [Excercises](#excercises)autoauto<!-- /TOC -->
 
 学习算法的重要性: 不只是计算机科学的核心, 并且是一种思想, 和其他学科共同的思想, 解决问题的思想
 
