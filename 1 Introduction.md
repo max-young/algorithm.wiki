@@ -178,7 +178,7 @@ $$ -->
         i += 1  
     return i - 1
 
-5. 找出两个sorted list相同的元素  
+5. Design an algorithm to find all the common elements in two sorted lists of numbers. For example, for the lists 2, 5, 5, 5 and 2, 2, 3, 5, 5, 7, the output should be 2, 5, 5. What is the maximum number of comparisons your algorithm makes if the lengths of the two given lists are m and n, respectively?  
     common_item算法:  
     Step1: 定义一个空的list r  
     Step2: 定义初始化index, m_index = 0, n_index = 0  
