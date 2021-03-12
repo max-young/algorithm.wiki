@@ -1,5 +1,3 @@
-<!-- TOC -->autoauto- [1.1 What Is an Algorithm什么是算法](#11-what-is-an-algorithm什么是算法)auto    - [greatest common divisor最大公约数](#greatest-common-divisor最大公约数)auto    - [Excercises](#excercises)autoauto<!-- /TOC -->
-
 学习算法的重要性: 不只是计算机科学的核心, 并且是一种思想, 和其他学科共同的思想, 解决问题的思想
 
 1.1 讲最大公约数的三种算法  
