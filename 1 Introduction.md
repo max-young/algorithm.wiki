@@ -112,30 +112,33 @@
   // Input: A positive integer n > 1  
   // Output: Array L of  all prime numbers less than or equal to n
 
-  <!-- $$
-  \begin{aligned}
-  &for\ p \gets 2\ to\ n\ do\ A[p] \gets p\\
-  &for\ p \gets 2\ to \lfloor \sqrt{n} \rfloor\ do\\
-  &\space \space \space \space if\ A[p] \neq 0\\
-  &\space \space \space \space \space \space \space \space j \gets p*p\\
-  &\space \space \space \space \space \space \space \space while\ j \le n\ do\\
-  &\space \space \space \space \space \space \space \space \space \space \space \space A[j] \gets 0\\
-  &\space \space \space \space \space \space \space \space \space \space \space \space j \gets j + p\\
-  &i \gets 0\\
-  &for p \gets 2 to n do\\
-  &\space \space \space \space if\ A[p] \neq 0\\
-  &\space \space \space \space \space \space \space \space L[i] \gets A[p]\\
-  &\space \space \space \space \space \space \space \space i \gets i + 1\\
-  &return\ L
-  \end{aligned}
-  $$ -->
+<!-- $$
+\begin{aligned}
+&for\ p \gets 2\ to\ n\ do\ A[p] \gets p\\
+&for\ p \gets 2\ to \lfloor \sqrt{n} \rfloor\ do\\
+&\space \space \space \space if\ A[p] \neq 0\\
+&\space \space \space \space \space \space \space \space j \gets p*p\\
+&\space \space \space \space \space \space \space \space while\ j \le n\ do\\
+&\space \space \space \space \space \space \space \space \space \space \space \space A[j] \gets 0\\
+&\space \space \space \space \space \space \space \space \space \space \space \space j \gets j + p\\
+&i \gets 0\\
+&for p \gets 2\ to\ n\ do\\
+&\space \space \space \space if\ A[p] \neq 0\\
+&\space \space \space \space \space \space \space \space L[i] \gets A[p]\\
+&\space \space \space \space \space \space \space \space i \gets i + 1\\
+&return\ L
+\end{aligned}
+$$ --> 
 
-  <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26for%5C%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%20A%5Bp%5D%20%5Cgets%20p%5C%5C%0A%26for%5C%20p%20%5Cgets%202%5C%20to%20%5Clfloor%20%5Csqrt%7Bn%7D%20%5Crfloor%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20p*p%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20while%5C%20j%20%5Cle%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20A%5Bj%5D%20%5Cgets%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20j%20%2B%20p%5C%5C%0A%26i%20%5Cgets%200%5C%5C%0A%26for%20p%20%5Cgets%202%20to%20n%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20L%5Bi%5D%20%5Cgets%20A%5Bp%5D%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20i%20%5Cgets%20i%20%2B%201%5C%5C%0A%26return%5C%20L%0A%5Cend%7Baligned%7D"></div>
+<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26for%5C%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%20A%5Bp%5D%20%5Cgets%20p%5C%5C%0A%26for%5C%20p%20%5Cgets%202%5C%20to%20%5Clfloor%20%5Csqrt%7Bn%7D%20%5Crfloor%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20p*p%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20while%5C%20j%20%5Cle%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20A%5Bj%5D%20%5Cgets%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20j%20%2B%20p%5C%5C%0A%26i%20%5Cgets%200%5C%5C%0A%26for%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20L%5Bi%5D%20%5Cgets%20A%5Bp%5D%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20i%20%5Cgets%20i%20%2B%201%5C%5C%0A%26return%5C%20L%0A%5Cend%7Baligned%7D"></div>
+
 
 通过对greatest common divisor的三种算法的学习, 我们可以把算法的设计归结为3个步骤:
-1. 算法的结构化描述
+
+1. 算法的结构化描述(这一步是关键, 借助纸笔+大脑, 纸笔很重要)
 2. 伪代码
 3. 代码实现
+
 
 ### Excercises
 
@@ -174,3 +177,31 @@
     while i * i <= n  
         i += 1  
     return i - 1
+
+5. 找出两个sorted list相同的元素  
+    common_item算法:  
+    Step1: 定义一个空的list r  
+    Step2: 定义初始化index, m_index = 0, n_index = 0  
+    Step3: 如果m_index = len(m) - 1或者n_index = len(n) - 1, 则返回r  
+    Step4: 如果m[m_index] > n[n_index], 则n_index自增1;  
+                如果m[m_index] = n[n_index], 则将m[m_index]加入到list r, m_index和n_index都自增1;  
+                如果m[m_index] < n[n_index], 则m_index自增1;  
+                执行Step3  
+    Step5: 返回list r
+
+    Preseudocode  
+    ALgorithm common_item_of_two_list(m, n)  
+    // Input: two integer list m, n  
+    // Output: list r of common elements in m, n  
+    r = []  
+    m_index = n_index = 0  
+    while m_index < len(m) || n_index < len(n)  
+        if m[m_index] < n[n_index]:  
+            m_index ++  
+        elif m[m_index] == n[n_index]:  
+            r.append(m[m_index])  
+            m_index ++  
+            n_index ++  
+        elif m[m_index] > n[n_index]:  
+            n_index ++  
+    return r
