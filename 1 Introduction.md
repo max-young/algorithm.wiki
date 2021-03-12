@@ -1,3 +1,11 @@
+<!-- TOC -->
+
+- [1.1 What Is an Algorithm什么是算法](#11-what-is-an-algorithm什么是算法)
+    - [greatest common divisor最大公约数](#greatest-common-divisor最大公约数)
+    - [Excercises](#excercises)
+
+<!-- /TOC -->
+
 学习算法的重要性: 不只是计算机科学的核心, 并且是一种思想, 和其他学科共同的思想, 解决问题的思想
 
 1.1 讲最大公约数的三种算法  
@@ -5,6 +13,7 @@
 1.3 算法问题类型  
 1.4 数据结构的介绍  
 
+<a id="markdown-11-what-is-an-algorithm什么是算法" name="11-what-is-an-algorithm什么是算法"></a>
 ## 1.1 What Is an Algorithm什么是算法
 
 *An algorithm is a sequence of unambiguous instructions for solving a problem, i.e., for obtaining a required output for any legitimate input in a finite amount of time.*
@@ -19,6 +28,7 @@
 4. 同一个问题可以存在多种算法
 5. 同一个问题的多种算法可以基于不同的思想、而且可能速度差别很大
 
+<a id="markdown-greatest-common-divisor最大公约数" name="greatest-common-divisor最大公约数"></a>
 ### greatest common divisor最大公约数
 
 两个不都为0的正整数m, n, 他们的最大公约数表示为gcd(m, n)
@@ -132,6 +142,7 @@ $$ -->
 3. 代码实现
 
 
+<a id="markdown-excercises" name="excercises"></a>
 ### Excercises
 
 1. al-Khorezmi  
