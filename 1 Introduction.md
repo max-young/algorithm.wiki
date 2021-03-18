@@ -1,8 +1,18 @@
 <!-- TOC -->
 
 - [1.1 What Is an Algorithm什么是算法](#11-what-is-an-algorithm什么是算法)
-    - [greatest common divisor最大公约数](#greatest-common-divisor最大公约数)
-    - [Excercises](#excercises)
+  - [greatest common divisor最大公约数](#greatest-common-divisor最大公约数)
+    - [Euclid欧几里得的算法](#euclid欧几里得的算法)
+    - [Consecutive integer checking algorithm连续整数检查算法](#consecutive-integer-checking-algorithm连续整数检查算法)
+    - [Middle-school procedure中学算法](#middle-school-procedure中学算法)
+  - [Excercises](#excercises)
+- [1.2 Fundamentals of Algorithmic Problem Solving](#12-fundamentals-of-algorithmic-problem-solving)
+  - [Understanding the Problem](#understanding-the-problem)
+  - [Ascertaining the Capabilities of the Computational Device确定计算设备](#ascertaining-the-capabilities-of-the-computational-device确定计算设备)
+  - [Choosing between Exact and Approximate Problem Solving在精确还是近似解决问题之间做选择](#choosing-between-exact-and-approximate-problem-solving在精确还是近似解决问题之间做选择)
+  - [Algorithm Design Techniques](#algorithm-design-techniques)
+  - [Design an Algorithm and Data Structure](#design-an-algorithm-and-data-structure)
+  - [Methods of Specifying an Algorithm](#methods-of-specifying-an-algorithm)
 
 <!-- /TOC -->
 
@@ -33,7 +43,8 @@
 
 两个不都为0的正整数m, n, 他们的最大公约数表示为gcd(m, n)
 
-- Euclid欧几里得的算法
+<a id="markdown-euclid欧几里得的算法" name="euclid欧几里得的算法"></a>
+#### Euclid欧几里得的算法
 
   欧几里得的算法基于:  
   gcd(m, n) = gcd(n, m mod n)  
@@ -63,7 +74,8 @@
 
   <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26while%5C%20n%20%5Cneq%200%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20r%20%5Cgets%20m%5C%20mod%5C%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20m%20%5Cgets%20n%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20n%20%5Cgets%20r%5C%5C%0A%26return%5C%20m%0A%5Cend%7Baligned%7D"></div>
 
-- Consecutive integer checking algorithm连续整数检查算法
+<a id="markdown-consecutive-integer-checking-algorithm连续整数检查算法" name="consecutive-integer-checking-algorithm连续整数检查算法"></a>
+#### Consecutive integer checking algorithm连续整数检查算法
 
   这个算法基于最大公约数的定义: 能被两个数整除的最大数  
   这个数最大值肯定是这两个数其中的较小的数, 那么我们从较小的数开始检查, 看是否能被两个数整除, 如果不是, 那么数字减1, 继续检查
@@ -85,7 +97,8 @@
               return t  
     t -= 1  
 
-- Middle-school procedure中学算法
+<a id="markdown-middle-school-procedure中学算法" name="middle-school-procedure中学算法"></a>
+#### Middle-school procedure中学算法
 
   这个算法的命名是因为我们通常在中学里是这么学的
   第一步: 找出m的素因子
@@ -106,8 +119,8 @@
   给定一个大于等于2的整数n, 求小于等于n的所有素数  
   第一步: 定义一个列表array, 元素是2到m  
   第二步: 将p赋值2, 如果p\*p > m, 则返回array  
-  第三步: 从p\*p开始, 将t的倍数从array里删除(为什么从p\*p开始, 因为在之前的循环里, 2,...(p-1)p都已经执行过了, 仔细想想)  
-  第四步: t自增1, 执行第二步
+  第三步: 从p\*p开始, 将p的倍数从array里删除(为什么从p\*p开始, 因为在之前的循环里, 2,...(p-1)p都已经执行过了, 仔细想想. 这里也能解释第二步的限制条件p\*p > m则返回)  
+  第四步: p自增1, 执行第二步
 
   ALGORITHM Sieve(n)  
   // Implements the sieve of Erathosthenes  
@@ -208,3 +221,149 @@ $$ -->
         elif m[m_index] > n[n_index]:  
             n_index ++  
     return r
+
+6. Find gcd(31415, 14142) by applying Euclid’s algorithm. 执行代码可知答案是1; 用Euclid的方法运行2次即可, 用sonsecutive integer check的方法要运行14142次, 差距悬殊
+
+7. 证明gcd(m, n) = gcd(n, m mod n)  
+    对于m、n, 存在m = x*n + y  
+    y是m mod n  
+    假设m、n的最大公约是是r,将上面的等式两边除以r  
+    m/r = x*n/r + y/r  
+    因为r是m、n的最大公约数, 所以m/r和x*n/r都是自然数  
+    那么y/r = m/r - x*n/r, y/r也是自然数, 所以y也能被r整除  
+    所以r是n和y的公约数, 我们假设n和y的最大公约数是r1, 那么r <= r1  
+    我们对m = x*n + y两边除以r1, 得到:  
+    m/r1 = x*n/r1 + y/r1  
+    因为r1是n和y的最大公约数, 所以x*n/r1和y/r1都是自然数, 那么m/r1也是自然数  
+    所以r1是m和n的公约数, 所以r1 <= r  
+    r <= r1 and r1 <= r, 那么m、n的最大公约数r就等于n、y(m mode n)的最大公约数r1  
+    即gcd(m, n) = gcd(n, m mod n)
+
+8. 当m < n时, 我们在做第一次运算的时候实际上就是把m、n交换了, 比m > n的情况多计算了一次
+
+9. a可以马上得出答案是1, b的话, 用穷举法吧
+
+10. a Euclid的变种: gcd(m, n) = gcd(m - n, n) for m >= n >= 0
+    Algorithm euclid(m, n)  
+    // Input: grater than zero integer m, n  
+    // Out: greatest common divisor of m, n  
+    while true:  
+        if m == 0:  
+            return n  
+        if n == 0:  
+            return m  
+        if m > n:  
+            m = m - n  
+        elif m == n:  
+            return m  
+        else:  
+            n = n - m  
+    实际代码请看代码仓库  
+    b. 看两个数是的倍数是多大, 偶数倍, 则第二个选择. 方法是从最小的数字开始计算, 从1、2开始, 来做总结
+
+11. extended euclid's algorithm  
+    定理解释看维基百科: <https://zh.wikipedia.org/wiki/%E6%89%A9%E5%B1%95%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97%E7%AE%97%E6%B3%95>  
+    这里做算法实现, 证明可参加百科, 这里不做重点  
+    
+    extended euclid's algorithm  
+    Step 1: 给定大于等于0的整数m、n, 定义ro = m, r1 = n, s0 = 1, s1 = 0, t0 = 0, t2 = 1  
+    Step 2: 如果r1等于0, 则返回最大公约数r0, 以及s0和t0, 满足s0 * m + t0 * n = r0, 执行Step3  
+    Step 3: x是r0除以r1的quotient, y是remainder, ro赋值r1, r1赋值y, s2赋值s0 - x * s1, so赋值s1, s1赋值s2, t2赋值t0 - x * t1, t0赋值t1, t1赋值t2, 执行Step 2
+
+    PreseudoCode  
+    extended euclid's algorithm  
+    // Input: two greater than zero m, n  
+    // Output: three integer r, s, t that r is the greatest common divisor of m, n and r = m * s + n *t  
+    ro = m, r1 = n, s0 = 1, s1 = 0, t0 = 0, t1 = 1  
+    while true  
+        if r1 == 0  
+            assert r0 = s0 * m + t0 * n  
+            return r0, s0, t0  
+        y = r0 mod r1  
+        x = r0 - x * r1  
+        r0 = r1  
+        r1 = y  
+        s2 = s0 - x * s1  
+        s0 = s1  
+        s1 = s2  
+        t2 = t0 - x * t1  
+        t0 = t1  
+        t1 = t2
+
+12. locker doors  
+    locker doors algorithm  
+    Step1: 定义一个array, 元素数量为n, 元素全部为0, 代表n个锁着的柜子  
+    Step2: i赋值0
+    Step3: 如果i等于n, 返回array; 如果小于n, 执行下一步
+    Step4: j赋值0
+    Step5: 如果j大于i, i自增1, 执行Step3; 如果j小于等于i, 执行下一步  
+    Step5: array[j]如果是1则赋值0, 如果0则赋值1, j自增1, 执行Step5
+
+    locker door algorithm  
+    // Input: positive integer n
+    // Output: a array that item is 0 or 1  
+    array = [0, ..., 0]  
+    i = 0  
+    while i < n  
+        j = 0  
+        while j <= i  
+            array[j] = array[j] == 0?: 1, 0  
+            j ++  
+        i ++  
+    return array
+
+<a id="markdown-12-fundamentals-of-algorithmic-problem-solving" name="12-fundamentals-of-algorithmic-problem-solving"></a>
+## 1.2 Fundamentals of Algorithmic Problem Solving
+
+*"We can consider algorithms to be procedural solutions to problems"*  
+精确定义每一步步骤, 至关重要
+
+<a id="markdown-understanding-the-problem" name="understanding-the-problem"></a>
+### Understanding the Problem
+
+如何理解要解决的问题?  
+
+仔细阅读问题, 如有疑问则提问并解答, 手写一些简单的例子, 想想一些特殊的情况, 再想想有没有什么疑问  
+
+Input一个输入实际上指的是算法要解决的一个instance实例, 如果没有搞清楚input, 你设计的算法可能能解决大多数情况, 但是在一些边界情况可能会失败. 一个算法应该在所有合法输入的情况下都能正确运行.
+
+搞清楚Input, 不然你会做重复工作
+
+<a id="markdown-ascertaining-the-capabilities-of-the-computational-device确定计算设备" name="ascertaining-the-capabilities-of-the-computational-device确定计算设备"></a>
+### Ascertaining the Capabilities of the Computational Device确定计算设备
+
+在理解了一个问题之后, 我们要确定算法在什么养的设备运行, 绝大多数算法会在冯诺伊曼机器上运行, 这类机器会顺序执行程序, 一个时间单位只能执行一个程序, 依赖于这类机器上运行的算法我们称之为sequential algorithms(顺序算法)
+
+与之对应的, 如果机器可以并行parallel, 也就是一个时间单位可以同时执行多个程序(请注意与并发concurrent的区别, concurrent是指交替执行), 那么基于此, 可以设计parallel algorithms(并行算法).
+
+但是在可见的未来, 设计sequential algorithms还是算法的基石
+
+好, 上面说了一些概念和现状. 基于此, 我们设计算法的时候需要注意速度和内存空间, 因为我们需要在计算机上运行, 而不只是科学练习, 尽管现在计算机的性能已经很好, 但是我们在实际工作中, 会经常遇到复杂的问题, 大量的数据, 已经时间限制, 所以速度和内存空间, 需要被关注
+
+<a id="markdown-choosing-between-exact-and-approximate-problem-solving在精确还是近似解决问题之间做选择" name="choosing-between-exact-and-approximate-problem-solving在精确还是近似解决问题之间做选择"></a>
+### Choosing between Exact and Approximate Problem Solving在精确还是近似解决问题之间做选择
+
+什么意思? 为什么还有近似解决? 算法为什么分exact algorithm和approximation algorithm?
+
+1. 很多问题无法精确解决, 比如平方根, 非线性方程式赛车等等, 我们无法得到一个精确的答案.
+2. 由于问题的复杂性, 精确解决方案的速度可能慢到无法接受
+3. 一个近似的算法可是是一个精确的复杂算法的一部分
+
+<a id="markdown-algorithm-design-techniques" name="algorithm-design-techniques"></a>
+### Algorithm Design Techniques
+
+算法设计技术、策略、范式, 是用算法解决问题的通用方法.
+
+看这本书的目录, 很多讲的都是算法设计技术, 这些设计技术至关重要, 因为:
+1. 它们为解决新问题系统了指导, 我们通过设计技术能学会自己捕鱼, 而不是别人给我们鱼, 它们是我们的工具箱
+2. 算法是计算机科学的基石. 通过算法设计技术可以对算法进行分类和研究.
+
+<a id="markdown-design-an-algorithm-and-data-structure" name="design-an-algorithm-and-data-structure"></a>
+### Design an Algorithm and Data Structure
+
+虽然有很多算法设计技术, 但是设计算法来解决问题还是很有挑战的事情, 因为有的算法可以应用一种设计技术就能解决, 但是有的算法可能需要通过组合多种设计技术才能解决, 甚至有的算法用已知的设计技术根本无法解决.就算通过设计技术能够得到算法, 这中间也依赖设计者聪明的才智. 通过练习、应用, 能让算法设计变得容易一些, 但算法设计还是意见不容易的事儿.
+
+我们还应关注数据结构的选择, 比如在1.1里介绍的筛法, 如果数据结构用linked list链表, 相比于用array数组, 运行时间更厂(因为inked list读取其中的元素效率更低). 第6、7章的算法设计技术里, 密切依赖于数据重组、数据结构的选择. 以前有一本很有名的书叫: Algorithm + Data Structure = Program, 表明了数据结构的重要性. 1.4节我们会回顾基本的数据结构.
+
+<a id="markdown-methods-of-specifying-an-algorithm" name="methods-of-specifying-an-algorithm"></a>
+### Methods of Specifying an Algorithm
