@@ -12,7 +12,11 @@
   - [Choosing between Exact and Approximate Problem Solving在精确还是近似解决问题之间做选择](#choosing-between-exact-and-approximate-problem-solving在精确还是近似解决问题之间做选择)
   - [Algorithm Design Techniques](#algorithm-design-techniques)
   - [Design an Algorithm and Data Structure](#design-an-algorithm-and-data-structure)
-  - [Methods of Specifying an Algorithm](#methods-of-specifying-an-algorithm)
+  - [Methods of Specifying an Algorithm详细说明算法的方法](#methods-of-specifying-an-algorithm详细说明算法的方法)
+  - [Proving an Algorithm's Correctness](#proving-an-algorithms-correctness)
+  - [Analyzing an Algorithm](#analyzing-an-algorithm)
+  - [Coding an Algorithm](#coding-an-algorithm)
+  - [Excecises](#excecises)
 
 <!-- /TOC -->
 
@@ -148,12 +152,13 @@ $$ -->
 <div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%26for%5C%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%20A%5Bp%5D%20%5Cgets%20p%5C%5C%0A%26for%5C%20p%20%5Cgets%202%5C%20to%20%5Clfloor%20%5Csqrt%7Bn%7D%20%5Crfloor%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20p*p%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20while%5C%20j%20%5Cle%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20A%5Bj%5D%20%5Cgets%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20j%20%5Cgets%20j%20%2B%20p%5C%5C%0A%26i%20%5Cgets%200%5C%5C%0A%26for%20p%20%5Cgets%202%5C%20to%5C%20n%5C%20do%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20if%5C%20A%5Bp%5D%20%5Cneq%200%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20L%5Bi%5D%20%5Cgets%20A%5Bp%5D%5C%5C%0A%26%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20%5Cspace%20i%20%5Cgets%20i%20%2B%201%5C%5C%0A%26return%5C%20L%0A%5Cend%7Baligned%7D"></div>
 
 
-通过对greatest common divisor的三种算法的学习, 我们可以把算法的设计归结为3个步骤:
-
-1. 算法的结构化描述(这一步是关键, 借助纸笔+大脑, 纸笔很重要)
-2. 伪代码
-3. 代码实现
-
+> 个人感悟:
+> 通过对greatest common divisor的三种算法的学习, 我们可以把算法的设计归结为3个步骤:
+> 
+> 1. 算法的结构化描述(这一步很关键, 借助纸笔+大脑, 纸笔很重要)
+> 2. 伪代码
+> 3. 代码实现
+> 具体的设计方法下一章节有介绍
 
 <a id="markdown-excercises" name="excercises"></a>
 ### Excercises
@@ -365,5 +370,71 @@ Input一个输入实际上指的是算法要解决的一个instance实例, 如�
 
 我们还应关注数据结构的选择, 比如在1.1里介绍的筛法, 如果数据结构用linked list链表, 相比于用array数组, 运行时间更厂(因为inked list读取其中的元素效率更低). 第6、7章的算法设计技术里, 密切依赖于数据重组、数据结构的选择. 以前有一本很有名的书叫: Algorithm + Data Structure = Program, 表明了数据结构的重要性. 1.4节我们会回顾基本的数据结构.
 
-<a id="markdown-methods-of-specifying-an-algorithm" name="methods-of-specifying-an-algorithm"></a>
-### Methods of Specifying an Algorithm
+<a id="markdown-methods-of-specifying-an-algorithm详细说明算法的方法" name="methods-of-specifying-an-algorithm详细说明算法的方法"></a>
+### Methods of Specifying an Algorithm详细说明算法的方法
+
+在上一章节的欧几里得算法里, 我们可以看到, 我们有两种方法来说明算法:
+1. 自然语言, 这种方法很直接明了, 但是自然语言总是不够精确, 但是这种方法依然是一项很重要的技能
+2. Pseudocode伪代码, 伪代码是自然语言与编程语言的结合体. 比自然语言更加精确更简洁. 伪代码没有统一的格式, 但是神奇的是, 尽管每个人写的伪代码格式会有差别, 但是, 大家都能明白.
+
+以前的主要手段是流程图flowchart, 但是这个被证实不太方便, 在早期的算法书里能见到.  
+目前还没有达到将自然语言或者伪代码输入到计算机能运行的程度, 但是这是算法实现的一个重要过程
+
+<a id="markdown-proving-an-algorithms-correctness" name="proving-an-algorithms-correctness"></a>
+### Proving an Algorithm's Correctness
+
+算法被具体描述之后(不管是自然语言还是伪代码), 可以写代码取实现了吗? 不, 我们还需要证明Specify的正确性, 不然代码实现时会做重复工作.
+
+要证明算法的正确性, 意味着你要根据所有合法的输入都能得到正确的结果, 且在一个有限的时间内.
+
+证明的常用方法是采用数据归纳法(什么是数学归纳法? 去翻书吧《how to solve it如何解题》)
+
+<a id="markdown-analyzing-an-algorithm" name="analyzing-an-algorithm"></a>
+### Analyzing an Algorithm
+
+证明了算法的正确性, 我们接下来要关注算法的效率, 效率氛围时间效率time efficiency和空间效率space efficency, 这部分会在第二章讲解.
+
+我们还关注算法是否简单simplicity, simplicity不能像efficiency一样被精确量化, 只能靠眼睛直观感受. 比如最大公约数的算法, 欧几里得算法肯定比中学算法要简单明了, 但是比连续整数监察法要简单明了吗? 我们可能要打个问号, 简单的算法更容易被实现, bug也会更少. 通常效率也会更高, 但是不绝对. 这就需要做一些权衡.
+
+我们还要考虑算法的通用性generality, 指的是, 在问题和输入两方面具有更好的通用性, 比如我们要确认两个整数是否互为prime number, 我们实际上可以设计一个求两个数的最大公约数的算法, 如果最大公约数是1, 那么两个数互为prime number. 对于输入也是类似, 我们不应特定限制输入的范围.
+
+如果对于efficiency, simplicity, generaality这三方面不满意, 那么拿起你的白板, 重新设计吧!
+
+实际上就算你觉得满意了, 还会有更好的算法设计. 
+
+> A designer knows he has arrived at perfection not when there is no longer anything to add, but when there is no longer anything to take away.
+
+<a id="markdown-coding-an-algorithm" name="coding-an-algorithm"></a>
+### Coding an Algorithm
+
+> As a rule, a good algorithm is a result of repeated effort and rework.
+
+好像和很多事情一样, repeated effor and rework is important, not genious
+
+代码实现之外, 测试程序必不可少
+
+最后, 算法设计不是一项枯燥的活动, 事实上, 算法设计是一项非常体现创造力和成绩感的事情. 
+
+<a id="markdown-excecises" name="excecises"></a>
+### Excecises
+
+1. wolves, goat, cabbage puzzle  
+  Step1: move goat to the other side  
+  Step2: boat back to the origin  
+  Step3: move wolve to the other side  
+  Step4: move goat back to the origin  
+  Step5: move cabbage to the other side  
+  Step6: boat back to the origin  
+  Step7: move goat to the other side  
+
+2. modernn puzzle  
+  // Input: {A: 1, B: 2, C: 5, D: 10}  
+  // Outpuy: total time t  
+  Step1: A and B move to the other side, t = 2  
+  Step2: A move back, t += 1, t = 3  
+  Step3: C and D move to the other side , t += 10, t = 13  
+  Step4: B move back, t += 2, t = 15  
+  Step5: A and B move to the other side , t += 2, t = 17  
+  // 这个问题想的时间比较长, 尝试了好多种移动的方法, 最后解出来的关键是时间长的两个人, 最好一起走, 会节省时间
+
+ 做到这里, 虽然上面两个问题都解决了, 但是都是通过自然语言描述, 无法做到伪代码描述, 为什么做不到? 我觉得很大原因是没有合适的数据结构, 我看看之后怎么解决这个问题
